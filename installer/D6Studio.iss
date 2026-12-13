@@ -16,16 +16,16 @@
 
 [Setup]
 AppName=D6 Studio
-AppVerName=D6 Studio 1.9.5.5
+AppVerName=D6 Studio 1.9.6.0
 AppId={{A6299721-8ECC-4022-BA1A-92E417AFEE55}
-AppVersion=1.9.5.5
+AppVersion=1.9.6.0
 AppPublisher=iznoguuud
 AppPublisherURL=https://github.com/tony2u/d6studio
 AppSupportURL=https://github.com/tony2u/d6studio
 AppUpdatesURL=https://github.com/tony2u/d6studio/releases/latest
 DefaultDirName={code:DelphiDir}
 DefaultGroupName=D6 Studio
-OutputBaseFilename=D6Studio-1.9.5.5-setup
+OutputBaseFilename=D6Studio-1.9.6.0-setup
 OutputDir=..\dist
 UninstallDisplayIcon={app}\Bin\D6Studio.exe
 UninstallDisplayName=D6 Studio
@@ -147,6 +147,7 @@ Name: "w11"; Description: "&Windows 11 components: four palette pages of control
 Name: "{group}\D6 Studio"; Filename: "{app}\Bin\D6Studio.exe"; WorkingDir: "{app}\Bin"; Tasks: startmenu
 Name: "{group}\D6 Studio Read Me"; Filename: "{app}\Bin\README.md"; Tasks: startmenu
 Name: "{group}\D6 Studio Compared with Delphi 6"; Filename: "{app}\Bin\FEATURES.md"; Tasks: startmenu
+Name: "{group}\Android Programs with D6 Studio"; Filename: "{app}\Bin\ANDROID.md"; Tasks: startmenu
 Name: "{group}\D6 Studio Release Notes"; Filename: "{app}\Bin\RELEASE-NOTES.md"; Tasks: startmenu
 Name: "{group}\D6 Studio Command-Line Build"; Filename: "{app}\Bin\D6BUILD.md"; Tasks: startmenu
 Name: "{group}\Modernized RTL and VCL"; Filename: "{app}\Bin\MODERNIZATION.md"; Tasks: startmenu

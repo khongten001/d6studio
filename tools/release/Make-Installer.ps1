@@ -48,10 +48,11 @@ $bin = Join-Path $payload 'Bin'
 $bpl = Join-Path $payload 'Projects\Bpl'
 $w11 = Join-Path $payload 'Components\W11'
 $demos = Join-Path $payload 'Demos'
+$androidsrc = Join-Path $payload 'Source\Android'
 $patch = Join-Path $payload 'patch'
 $winhelp = Join-Path $payload 'winhelp'
 $help = Join-Path $payload 'Help'
-foreach ($d in $bin, $bpl, $w11, $demos, $patch, $winhelp, $help) { New-Item -ItemType Directory $d -Force | Out-Null }
+foreach ($d in $bin, $bpl, $w11, $demos, $androidsrc, $patch, $winhelp, $help) { New-Item -ItemType Directory $d -Force | Out-Null }
 
 # the IDE
 Need (Join-Path $IdeDir 'D6Studio.exe') 'D6Studio.exe' | Out-Null
@@ -89,6 +90,7 @@ CopyTo (Join-Path $repo 'RELEASE-NOTES.md') $bin 'RELEASE-NOTES.md'
 CopyTo (Join-Path $repo 'patch\MODERNIZATION.md') $bin 'MODERNIZATION.md'
 CopyTo (Join-Path $repo 'patch\PATCH-AUDIT.md') $bin 'PATCH-AUDIT.md'
 CopyTo (Join-Path $repo 'LICENSE.txt') $bin 'LICENSE.txt'
+CopyTo (Join-Path $repo 'source\ANDROID.md') $bin 'ANDROID.md'
 
 # D6 Studio's WinHelp file and its contents, into Delphi 6's Help folder
 foreach ($n in 'D6Studio.hlp', 'D6Studio.cnt') {
@@ -117,7 +119,12 @@ function Copy-Demo([string]$From, [string]$Name) {
 }
 Copy-Demo (Join-Path $repo 'demos\modern') 'ModernDemo'
 Copy-Demo (Join-Path $repo 'demos\ota') 'OtaDemo'
+Copy-Demo (Join-Path $repo 'demos\android') 'AndroidDemo'
 Copy-Demo (Join-Path $repo 'components\W11\demo') 'W11Demo'
+
+# the Android runtime's units, into Delphi 6's Source\Android (the compiler compiles them)
+Get-ChildItem -LiteralPath (Join-Path $repo 'source\android\rtl') -File -Filter '*.pas' |
+  ForEach-Object { CopyTo $_.FullName $androidsrc }
 
 # the patch and the two scripts
 foreach ($n in 'README.md', 'MODERNIZATION.md', 'PATCH-AUDIT.md', 'patch.ps1') {
@@ -176,7 +183,11 @@ Add-Tree 'Components\W11' '{app}\Components\W11' 'w11' 'Components\W11\'
 # the demos
 Add-Tree 'Demos\ModernDemo' '{app}\Demos\ModernDemo' '' 'Demos\ModernDemo\'
 Add-Tree 'Demos\OtaDemo' '{app}\Demos\OtaDemo' '' 'Demos\OtaDemo\'
+Add-Tree 'Demos\AndroidDemo' '{app}\Demos\AndroidDemo' '' 'Demos\AndroidDemo\'
 Add-Tree 'Demos\W11Demo' '{app}\Demos\W11Demo' 'w11' 'Demos\W11Demo\'
+
+# the Android runtime's units: Delphi 6's Source\Android, where the compiler finds them
+Add-Tree 'Source\Android' '{app}\Source\Android' '' 'Source\Android\'
 
 $filesIss = Join-Path $installer 'payload-files.iss'
 [IO.File]::WriteAllText($filesIss,

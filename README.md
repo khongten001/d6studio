@@ -34,6 +34,7 @@ It needs:
   build's;
 - for Win64 programs only: RAD Studio (Delphi XE2 or later) with its 64-bit compiler, in an edition that
   compiles from the command line (not the Community Edition or a trial);
+- for running Android programs from the IDE only: Android's platform tools (`adb`);
 - Windows 10 1903 or later, with the visual styles on;
 - administrator rights.
 
@@ -74,6 +75,12 @@ Uninstalling takes the packages and library paths out again.
     tested from the IDE as 32-bit ones are, with 64-bit checks in the editor; `d6build` builds them too.
     Within the limits [source/README.md](source/README.md#win64-programs) lists: Delphi 6's packages
     and components that come only as Delphi 6 DCUs do not carry over.
+  - **Android**: Delphi 6 Pascal built into a signed Android package by D6 Studio's own compiler - no RAD
+    Studio, Free Pascal or Android SDK -, its forms designed with Delphi 6's components and shown as Android's
+    own views - lists, combo boxes, images, menus, Align and Anchors -, with a runtime of `SysUtils`, `Classes`,
+    `Math`, `DateUtils`, `IniFiles` and more; installed on a device and debugged there from Run (Evaluate/Modify and
+    conditional breakpoints too); `d6build` builds it too. The language without `asm` or Windows API
+    ([source/ANDROID.md](source/ANDROID.md)).
   - **Data Explorer**: your database connections and those of your forms - ADO, dbExpress, InterBase
     Express and the BDE - with their tables, fields and procedures; SQL files run on them, their rows in a Query
     Results view; a table, field or procedure dragged onto a form brings its components along.
@@ -315,7 +322,8 @@ name. Text entered through an IME (Chinese, Japanese, Korean) arrives as typed, 
 |---|---|
 | [source/README.md](source/README.md) | Installing D6 Studio, what Setup changes, the modernized RTL/VCL in your programs, Win64 programs, the IDE |
 | [source/FEATURES.md](source/FEATURES.md) | What D6 Studio's IDE has that Delphi 6's IDE does not, area by area |
-| [source/D7BUILD.md](source/D7BUILD.md) | d7build, the command-line build for build servers: its options, tests and reports, with pipeline examples |
+| [source/D6BUILD.md](source/D6BUILD.md) | d6build, the command-line build for build servers: its options, tests and reports, with pipeline examples |
+| [source/ANDROID.md](source/ANDROID.md) | Android programs: the first program, the project's options, forms and controls, the language, debugging, releasing |
 | [source/experts/aiharness/README.md](source/experts/aiharness/README.md) | The AI assistant: installing it, its providers and models, using it, its tools, adding a provider, and Delphi 6's own IDE |
 | [source/experts/git/README.md](source/experts/git/README.md) | Git: installing it, its views - changes, history, diffs and blame -, the code editor's menu, and Delphi 6's own IDE |
 | [RELEASE-NOTES.md](RELEASE-NOTES.md) | The release notes: what changed in each version - the IDE, its experts, the modernized RTL/VCL and Setup |
@@ -343,10 +351,11 @@ Setup installs the first five, the notices and the license into Delphi 6's `Bin`
   installed Delphi 6 with Update 2 (the only 6.0 it is for): for each of its files that the patch
   replaces, the difference from it (`Delta\`); the new units whole (`New\`); `manifest.txt`
   with every file's SHA-256. Beside it `patch.ps1`, which applies the patch and takes it back.
-- `demos\` - two demo programs: `modern` (ModernDemo), a tour of the modernized RTL/VCL - per-monitor
-  DPI, Unicode, the current dialogs and look, the Windows API -, and `ota`, which exercises the Open
-  Tools API in D6 Studio and in Delphi 6's IDE. Each has its README.
-- `source\components\W11\` - Windows 11 components for Delphi 7: VCL controls drawn as WinUI 3 draws them,
+- `demos\` - three demo programs: `modern` (ModernDemo), a tour of the modernized RTL/VCL - per-monitor
+  DPI, Unicode, the current dialogs and look, the Windows API -, `ota`, which exercises the Open
+  Tools API in D6 Studio and in Delphi 6's IDE, and `android` (AndroidDemo), an Android program that shows every
+  control of the Android runtime in Material 3's look. Each has its README.
+- `source\components\W11\` - Windows 11 components for Delphi 6: VCL controls drawn as WinUI 3 draws them,
   with the window's Mica backdrop and title bar and light and dark themes that follow Windows, in a
   run-time and a design-time package, and `demo\`, their gallery. Setup installs them; to build them
   yourself, a patched Delphi 6 compiles the two packages

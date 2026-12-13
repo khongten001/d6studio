@@ -1,0 +1,10 @@
+[D6 Studio]
+Platform=Android
+
+[Android]
+Package=org.d6studio.androiddemo
+Label=Android Demo
+
+[FileVersion]
+Version=6.0
+

@@ -14313,6 +14313,12 @@ object AppBuilder: TAppBuilder
       ImageIndex = 272
       OnExecute = ActTools
     end
+    object aAndroidGuide: TAction
+      Caption = 'Android &Programs with D6 Studio'
+      Hint = 'Show how D6 Studio builds, runs and debugs Android programs'
+      ImageIndex = 272
+      OnExecute = ActTools
+    end
     object aPaneLeft: TAction
       Category = 'Window'
       Caption = 'Dock &Left'
@@ -16291,6 +16297,9 @@ object AppBuilder: TAppBuilder
       end
       object HelpWinSDKItem: TMenuItem
         Action = HelpWinSDKCommand
+      end
+      object miAndroidGuide: TMenuItem
+        Action = aAndroidGuide
       end
       object HelpProgGuideSeparater: TMenuItem
         Caption = '-'
