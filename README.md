@@ -39,7 +39,9 @@ It needs:
 
 A newer setup updates an installed D6 Studio in place and keeps its settings; D6 Studio finds a
 newer release itself (*Help | Check for Updates*, and once a day at start-up), downloads its setup,
-checks its SHA-256 and starts it. Uninstalling D6 Studio gives Delphi 6 its own files back.
+checks its SHA-256 and starts it. Uninstalling D6 Studio gives Delphi 6 its own files back;
+packages built while it was installed, and programs built with run-time packages, need building
+again in Delphi 6.
 
 The same page has **DXTools**, `DXTools-<version>-setup.exe` (with its `.sha256`): the AI assistant, Git
 and the Windows 11 components without D6 Studio, for the IDEs you choose on its *Select IDEs* page -
