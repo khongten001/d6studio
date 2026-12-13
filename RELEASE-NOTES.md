@@ -11,6 +11,13 @@ installing in [README.md](source/README.md).
 
 ## [Unreleased]
 
+## [2.0.0.0] - 2026-12-13
+
+A version-only release: the content is exactly 1.9.6.0's (below), with no functional change. The number
+moves to 2.0.0.0 because RAD Studio's C++ page now builds Android too, so the family - d7studio, D6 Studio
+and RAD Studio - is on one version again, and 2.0.0.0 means "Android for the whole family", as 1.9.6.0 said
+it would.
+
 ## [1.9.6.0] - 2026-12-13
 
 > **Note on the version number.** This release carries the Android support that d7studio 2.0.0.0
@@ -2022,7 +2029,8 @@ The first release.
   - Updates in place, keeping the settings.
   - Installs Microsoft's WinHelp viewer for Delphi 6's help.
 
-[Unreleased]: https://github.com/tony2u/d6studio/compare/v1.9.6.0...HEAD
+[Unreleased]: https://github.com/tony2u/d6studio/compare/v2.0.0.0...HEAD
+[2.0.0.0]: https://github.com/tony2u/d6studio/compare/v1.9.6.0...v2.0.0.0
 [1.9.6.0]: https://github.com/tony2u/d6studio/compare/v1.9.5.5...v1.9.6.0
 [1.9.5.5]: https://github.com/tony2u/d6studio/compare/v1.9.5.4...v1.9.5.5
 [1.9.5.4]: https://github.com/tony2u/d6studio/compare/v1.9.5.3...v1.9.5.4
