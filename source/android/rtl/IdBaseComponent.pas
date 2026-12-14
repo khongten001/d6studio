@@ -4,24 +4,30 @@
 {                                                          }
 {     Copyright (c) 2026 iznoguuud                         }
 {     Licensed under the MIT License: see LICENSE.txt      }
-{     https://github.com/iznoguuud/d6studio                }
+{     https://github.com/tony2u/d6studio                   }
 {                                                          }
 {**********************************************************}
+unit IdBaseComponent;
 
-program AndroidDemo;
+{ D6 Studio - Indy 9's base component for Android programs (Delphi 7's Indy, on AndroidNet) }
 
-{ An Android program made with D6 Studio: a showcase of its Android runtime's controls (README.md). Its target platform,
-  Android, is in AndroidDemo.dof. }
+interface
 
 uses
-  Forms,
-  DemoMain in 'DemoMain.pas' {DemoForm};
+  Classes;
 
-{$R *.res}
+type
+  TIdBaseComponent = class(TComponent)
+  public
+    function GetVersion: string;
+    property Version: string read GetVersion;
+  end;
 
+implementation
+
+function TIdBaseComponent.GetVersion: string;
 begin
-  Application.Initialize;
-  Application.Title := 'Android Demo';
-  Application.CreateForm(TDemoForm, DemoForm);
-  Application.Run;
+  Result := '9.0.14';
+end;
+
 end.

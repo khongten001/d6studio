@@ -1,0 +1,9 @@
+[D6 Studio]
+Platform=Android
+
+[Android]
+Package=org.d6studio.demos.device
+Label=Device Demo
+
+[FileVersion]
+Version=7.0

@@ -40,9 +40,11 @@ It needs:
 
 A newer setup updates an installed D6 Studio in place and keeps its settings; D6 Studio finds a
 newer release itself (*Help | Check for Updates*, and once a day at start-up), downloads its setup,
-checks its SHA-256 and starts it. Uninstalling D6 Studio gives Delphi 6 its own files back;
-packages built while it was installed, and programs built with run-time packages, need building
-again in Delphi 6.
+checks its SHA-256 and starts it, and shows the release notes at the new version's first start (and
+from *Help | Release Notes*). Setup also installs the JetBrains Mono font, the code editor's default, for all users.
+Uninstalling D6 Studio gives Delphi 6 its own files back (the font stays). Packages built while it was
+installed keep loading in Delphi 6 unless they call the modernized RTL/VCL's own routines; those built
+with 2.0.0.0 or earlier need building again in Delphi 6.
 
 The same page has **DXTools**, `DXTools-<version>-setup.exe` (with its `.sha256`): the AI assistant, Git
 and the Windows 11 components without D6 Studio, for the IDEs you choose on its *Select IDEs* page -
@@ -77,7 +79,7 @@ Uninstalling takes the packages and library paths out again.
     and components that come only as Delphi 6 DCUs do not carry over.
   - **Android**: Delphi 6 Pascal built into a signed Android package by D6 Studio's own compiler - no RAD
     Studio, Free Pascal or Android SDK -, its forms designed with Delphi 6's components and shown as Android's
-    own views - lists, combo boxes, images, menus, Align and Anchors -, with a runtime of `SysUtils`, `Classes`,
+    own views - lists, combo boxes, images, menus, trees, grids, pickers, Align and Anchors -, Delphi 6's sockets and Indy's TCP and UDP components, the device's sensors, location, camera and notifications, with a runtime of `SysUtils`, `Classes`,
     `Math`, `DateUtils`, `IniFiles` and more; installed on a device and debugged there from Run (Evaluate/Modify and
     conditional breakpoints too); `d6build` builds it too. The language without `asm` or Windows API
     ([source/ANDROID.md](source/ANDROID.md)).
@@ -347,14 +349,17 @@ Setup installs the first five, the notices and the license into Delphi 6's `Bin`
   topics of D6 Studio's WinHelp file;
   `README.md` and `FEATURES.md` with a copy of `patch\MODERNIZATION.md` beside them, as Setup
   installs them into Delphi 6's `Bin` with the release notes, `RELEASE-NOTES.md` at the root.
-- `patch\` - the modernized RTL/VCL as Setup installs it, in one variant, `Update2\`, built on an
-  installed Delphi 6 with Update 2 (the only 6.0 it is for): for each of its files that the patch
-  replaces, the difference from it (`Delta\`); the new units whole (`New\`); `manifest.txt`
-  with every file's SHA-256. Beside it `patch.ps1`, which applies the patch and takes it back.
-- `demos\` - three demo programs: `modern` (ModernDemo), a tour of the modernized RTL/VCL - per-monitor
-  DPI, Unicode, the current dialogs and look, the Windows API -, `ota`, which exercises the Open
-  Tools API in D6 Studio and in Delphi 6's IDE, and `android` (AndroidDemo), an Android program that shows every
-  control of the Android runtime in Material 3's look. Each has its README.
+- `patch\` - the modernized RTL/VCL as Setup installs it, in two variants, `Update1\` and
+  `Update1b\`, each built on a Delphi 6 Update 1 whose files differ: for each of its files that the
+  patch replaces, the difference from it (`Delta\`); the new units whole (`New\`); `manifest.txt`
+  with every file's SHA-256. Beside them `patch.ps1`, which applies the variant whose files an
+  installed Delphi 6 has and takes the patch back.
+- `demos\` - the demos: `modern` (ModernDemo), a tour of the modernized RTL/VCL - per-monitor DPI, Unicode,
+  the current dialogs and look, the Windows API -, `ota`, which exercises the Open Tools API in D6 Studio and in
+  Delphi 6's IDE, and `android`, a project group of nine Android programs, one feature of the Android runtime each -
+  the controls, the common controls, canvas, touch and keys, threads, forms and dialogs, a form that scrolls between
+  its bars, more controls (buttons, trees, grids, pickers), sockets, the device's sensors, location and camera - in
+  Material 3's look. Each has its README.
 - `source\components\W11\` - Windows 11 components for Delphi 6: VCL controls drawn as WinUI 3 draws them,
   with the window's Mica backdrop and title bar and light and dark themes that follow Windows, in a
   run-time and a design-time package, and `demo\`, their gallery. Setup installs them; to build them

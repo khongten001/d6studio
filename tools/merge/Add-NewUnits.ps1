@@ -70,7 +70,9 @@ if (Test-Path -LiteralPath $extraUnits) {
     $unit = $t.Split('|')[1]
     $hit = Get-ChildItem -LiteralPath (Join-Path $D7Root 'Source') -Recurse -File -Filter "$unit.pas" |
       Where-Object { $_.Name -ieq "$unit.pas" } | Select-Object -First 1
-    if (-not $hit) { throw "Delphi 7 has no $unit.pas" }
+    # a unit of this repository's own, not the modernisation's (SdVclTheme): it
+    # is already in work\src and has nothing to copy from Delphi 7
+    if (-not $hit) { continue }
     $rel = $hit.FullName.Substring($D7Root.Length).TrimStart('\')
     if (-not $rels.Contains($rel)) { $rels.Add($rel) }
   }

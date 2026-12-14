@@ -119,7 +119,18 @@ function Copy-Demo([string]$From, [string]$Name) {
 }
 Copy-Demo (Join-Path $repo 'demos\modern') 'ModernDemo'
 Copy-Demo (Join-Path $repo 'demos\ota') 'OtaDemo'
-Copy-Demo (Join-Path $repo 'demos\android') 'AndroidDemo'
+# the Android demos: AndroidDemos.bpg and the nine programs in a folder each
+$androidDemoSrc = Join-Path $repo 'demos\android'
+$androidDemos = Join-Path $demos 'AndroidDemos'
+New-Item -ItemType Directory $androidDemos -Force | Out-Null
+Get-ChildItem -LiteralPath $androidDemoSrc -Recurse -File | Where-Object {
+  $_.Extension -notin '.dcu', '.exe', '.dll', '.bpl', '.map', '.dcp', '.identcache', '.local', '.apk', '.dex'
+} | ForEach-Object {
+  $rel = $_.FullName.Substring($androidDemoSrc.Length + 1)
+  $parent = Split-Path $rel -Parent
+  $to = if ($parent -eq '') { $androidDemos } else { Join-Path $androidDemos $parent }
+  CopyTo $_.FullName $to
+}
 Copy-Demo (Join-Path $repo 'components\W11\demo') 'W11Demo'
 
 # the Android runtime's units, into Delphi 6's Source\Android (the compiler compiles them)
@@ -183,7 +194,7 @@ Add-Tree 'Components\W11' '{app}\Components\W11' 'w11' 'Components\W11\'
 # the demos
 Add-Tree 'Demos\ModernDemo' '{app}\Demos\ModernDemo' '' 'Demos\ModernDemo\'
 Add-Tree 'Demos\OtaDemo' '{app}\Demos\OtaDemo' '' 'Demos\OtaDemo\'
-Add-Tree 'Demos\AndroidDemo' '{app}\Demos\AndroidDemo' '' 'Demos\AndroidDemo\'
+Add-Tree 'Demos\AndroidDemos' '{app}\Demos\AndroidDemos' '' 'Demos\AndroidDemos\'
 Add-Tree 'Demos\W11Demo' '{app}\Demos\W11Demo' 'w11' 'Demos\W11Demo\'
 
 # the Android runtime's units: Delphi 6's Source\Android, where the compiler finds them

@@ -129,7 +129,7 @@ $radRoot = Split-Path -Parent (Split-Path -Parent $Dcc64)
 $modern64 = Join-Path $OutDir 'win64units'
 if (Test-Path -LiteralPath $modern64) { Remove-Item -LiteralPath $modern64 -Recurse -Force }
 New-Item -ItemType Directory $modern64 | Out-Null
-$modernFiles = @('Rtl\Win\Utf8Mode.pas', 'Rtl\Win\WindowsEx.pas', 'Rtl\Win\WinSock2.pas',
+$modernFiles = @('Rtl\Win\Utf8Mode.pas', 'Rtl\Sys\SysUtf8.inc', 'Rtl\Win\WindowsEx.pas', 'Rtl\Win\WinSock2.pas',
   'Rtl\Win\BCrypt.pas', 'Rtl\Win\PowrProf.pas', 'Rtl\Win\Nsapi.pas', 'Rtl\Win\DwmApi.pas',
   'Rtl\Win\ShellScaling.pas', 'Rtl\Win\ShLwApi.pas', 'Rtl\Win\UserEnv.pas', 'Rtl\Win\WtsApi32.pas',
   'Vcl\ModernMan.pas', 'Vcl\ModernManUtf8.pas', 'Rtl\Sys\FastMM4.pas', 'Rtl\Sys\FastMM4Messages.pas')
