@@ -349,11 +349,11 @@ Setup installs the first five, the notices and the license into Delphi 6's `Bin`
   topics of D6 Studio's WinHelp file;
   `README.md` and `FEATURES.md` with a copy of `patch\MODERNIZATION.md` beside them, as Setup
   installs them into Delphi 6's `Bin` with the release notes, `RELEASE-NOTES.md` at the root.
-- `patch\` - the modernized RTL/VCL as Setup installs it, in two variants, `Update1\` and
-  `Update1b\`, each built on a Delphi 6 Update 1 whose files differ: for each of its files that the
-  patch replaces, the difference from it (`Delta\`); the new units whole (`New\`); `manifest.txt`
-  with every file's SHA-256. Beside them `patch.ps1`, which applies the variant whose files an
-  installed Delphi 6 has and takes the patch back.
+- `patch\` - the modernized RTL/VCL as Setup installs it, in one variant, `Update2\`, made from
+  Borland's Delphi 6 with Update 2 (the only 6.0 the modernisation is for): for each of its files
+  that the patch replaces, the difference from it (`Delta\`); the new units whole (`New\`);
+  `manifest.txt` with every file's SHA-256. Beside it `patch.ps1`, which applies the patch to an
+  installed Delphi 6 and takes it back.
 - `demos\` - the demos: `modern` (ModernDemo), a tour of the modernized RTL/VCL - per-monitor DPI, Unicode,
   the current dialogs and look, the Windows API -, `ota`, which exercises the Open Tools API in D6 Studio and in
   Delphi 6's IDE, and `android`, a project group of nine Android programs, one feature of the Android runtime each -
