@@ -127,7 +127,7 @@ function Copy-Demo([string]$From, [string]$Name) {
   $to = Join-Path (Join-Path $demos 'D6Studio') $Name
   New-Item -ItemType Directory $to -Force | Out-Null
   Get-ChildItem -LiteralPath $From -File | Where-Object {
-    $_.Extension -notin '.dcu', '.exe', '.dll', '.bpl', '.map', '.dcp', '.identcache', '.local'
+    $_.Extension -notin '.dcu', '.exe', '.dll', '.bpl', '.map', '.dcp', '.identcache', '.local', '.forms', '.apk', '.aar', '.cfg'
   } | ForEach-Object { CopyTo $_.FullName $to }
 }
 Copy-Demo (Join-Path $repo 'demos\modern') 'ModernDemo'
@@ -137,7 +137,7 @@ $androidDemoSrc = Join-Path $repo 'demos\android'
 $androidDemos = Join-Path (Join-Path $demos 'D6Studio') 'AndroidDemo'
 New-Item -ItemType Directory $androidDemos -Force | Out-Null
 Get-ChildItem -LiteralPath $androidDemoSrc -Recurse -File | Where-Object {
-  $_.Extension -notin '.dcu', '.exe', '.dll', '.bpl', '.map', '.dcp', '.identcache', '.local', '.apk', '.dex'
+  $_.Extension -notin '.dcu', '.exe', '.dll', '.bpl', '.map', '.dcp', '.identcache', '.local', '.apk', '.dex', '.aar', '.forms', '.cfg'
 } | ForEach-Object {
   $rel = $_.FullName.Substring($androidDemoSrc.Length + 1)
   $parent = Split-Path $rel -Parent
@@ -180,6 +180,9 @@ function Add-Tree([string]$RelDir, [string]$DestDir, [string]$Task, [string]$Bac
 
 function Add-One([string]$Rel, [string]$RelDir, [string]$DestDir, [string]$Task, [string]$BackupPrefix) {
   $src = 'payload\' + $RelDir + '\' + $Rel
+  # a tree's files keep their folders under the destination
+  $sub = Split-Path $Rel -Parent
+  if ($sub) { $DestDir = $DestDir + '\' + $sub }
   $line = 'Source: "' + $src + '"; DestDir: "' + $DestDir + '"'
   if ($Task -ne '') { $line += '; Tasks: ' + $Task }
   $line += "; BeforeInstall: BackupFile('" + $BackupPrefix + $Rel + "')"
