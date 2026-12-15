@@ -1,0 +1,9 @@
+[D6 Studio]
+Platform=Android
+
+[Android]
+Package=org.d6studio.demos.notes
+Label=Notes Demo
+
+[FileVersion]
+Version=7.0

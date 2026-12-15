@@ -4,9 +4,10 @@
 {                                                          }
 {     Copyright (c) 2026 iznoguuud                         }
 {     Licensed under the MIT License: see LICENSE.txt      }
-{     https://github.com/iznoguuud/d6studio                }
+{     https://github.com/tony2u/d6studio                }
 {                                                          }
 {**********************************************************}
+
 unit MoreMain;
 
 { More of Delphi 6's controls on Android: speed buttons of groups style a sample text, a check list box is a to-do

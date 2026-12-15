@@ -44,3 +44,7 @@ tests/uitest/*.res
 # the icons' resources brcc32 makes at each expert build
 source/experts/aiharness/AiIcons.res
 source/experts/git/GitIcons.res
+# the demos' builds: d6build's packages and the forms it lowers (the sources are the demos)
+demos/**/*.apk
+demos/**/*.aar
+demos/**/*.forms

@@ -1,0 +1,9 @@
+[D6 Studio]
+Platform=Android
+
+[Android]
+Package=org.d6studio.demos.database
+Label=Database Demo
+
+[FileVersion]
+Version=7.0

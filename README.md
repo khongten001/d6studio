@@ -1,6 +1,8 @@
 # D6 Studio
 
-An IDE for Borland Delphi 6 projects, written in Delphi 6. It keeps the layout and the muscle
+An IDE for Borland Delphi 6 projects, written in Delphi 6. It builds Windows programs - 32-bit, and
+64-bit with RAD Studio's compiler - and Android apps from the same Delphi 6 Pascal and forms, the latter
+by its own compiler, with no Android SDK. It keeps the layout and the muscle
 memory of the Delphi 6 IDE, with the look of the running Windows. Its setup also modernizes the
 installed Delphi 6's RTL and VCL in place: native Unicode, per-monitor DPI awareness and the
 current Windows API.
@@ -41,7 +43,7 @@ It needs:
 A newer setup updates an installed D6 Studio in place and keeps its settings; D6 Studio finds a
 newer release itself (*Help | Check for Updates*, and once a day at start-up), downloads its setup,
 checks its SHA-256 and starts it, and shows the release notes at the new version's first start (and
-from *Help | Release Notes*). Setup also installs the JetBrains Mono font, the code editor's default, for all users.
+from *Help | Release Notes*). Setup also installs the JetBrains Mono font, the code editor's default, and Roboto, Android's, for all users.
 Uninstalling D6 Studio gives Delphi 6 its own files back (the font stays). Packages built while it was
 installed keep loading in Delphi 6 unless they call the modernized RTL/VCL's own routines; those built
 with 2.0.0.0 or earlier need building again in Delphi 6.
@@ -79,16 +81,17 @@ Uninstalling takes the packages and library paths out again.
     and components that come only as Delphi 6 DCUs do not carry over.
   - **Android**: Delphi 6 Pascal built into a signed Android package by D6 Studio's own compiler - no RAD
     Studio, Free Pascal or Android SDK -, its forms designed with Delphi 6's components and shown as Android's
-    own views - lists, combo boxes, images, menus, trees, grids, pickers, Align and Anchors -, Delphi 6's sockets and Indy's TCP and UDP components, the device's sensors, location, camera and notifications, with a runtime of `SysUtils`, `Classes`,
-    `Math`, `DateUtils`, `IniFiles` and more; installed on a device and debugged there from Run (Evaluate/Modify and
-    conditional breakpoints too); `d6build` builds it too. The language without `asm` or Windows API
+    own views - lists, combo boxes, images, menus, trees, grids, pickers, Align and Anchors -, Material 3's own controls on a palette page of their own (switches, sliders, text fields, a search bar, cards, chips, segmented buttons, a floating action button, lists, badges, bottom navigation, tabs, a snackbar, a navigation drawer, a bottom sheet, date and time pickers, the top app bar's actions), Delphi 6's sockets and Indy's TCP and UDP components, Indy's HTTP client over http:// and https://, Delphi 6's ADO components and data-aware controls on SQLite, its XML documents, actions, tool bars, rich and masked edits, the common dialogs, a media player, a web browser, the device's sensors, location, camera, notifications and speech, a place in Android's share sheet, work in the background, Bluetooth and NFC, with a runtime of `SysUtils`, `Classes`,
+    `Math`, `DateUtils`, `IniFiles` and more; installed on the device or emulator chosen and debugged there from Run
+    (Evaluate/Modify and conditional breakpoints too), its forms' changes applied to it while it runs, its log in a Logcat view; a `library` builds an Android library (`.aar`) for the apps Android Studio makes; `d6build` builds it too. The language without `asm` or Windows API
     ([source/ANDROID.md](source/ANDROID.md)).
   - **Data Explorer**: your database connections and those of your forms - ADO, dbExpress, InterBase
     Express and the BDE - with their tables, fields and procedures; SQL files run on them, their rows in a Query
     Results view; a table, field or procedure dragged onto a form brings its components along.
   - **Exception reports**: the unhandled exceptions of the programs it builds reported with every
     thread's stack down to the routine and source line, the modules and the system, linked in at the
-    compile without touching the sources.
+    compile without touching the sources; a Crash Reports window reads them back, the same crash's
+    grouped, and names every frame from the map each build keeps in a build archive.
   - **Debugger**: Edit and Continue - code changed while the program stands applied to it, which goes
     on with the new code and its state; remote debugging of programs on other computers down to Windows XP; the values of
     a stop at the lines' ends; visualizers for dates, colours, string lists, Variants, sets, lists
@@ -140,11 +143,11 @@ Uninstalling takes the packages and library paths out again.
   bars, dialogs, Windows' own notifications, cards, charts and more, drawn as WinUI 3 draws them, crisp at every scale - with the
   window's Mica backdrop and title bar and light and dark themes that follow Windows; they run on
   Windows XP and later, the backdrop on Windows 11. Setup installs them into the patched Delphi 6 - the
-  packages on four palette pages, the units on the library path, the gallery in its `Demos` -, and for
+  packages on four palette pages, the units on the library path, the gallery in its `Demos\D6Studio` -, and for
   Win64 programs their run-time package and units built with RAD Studio's dcc64; their sources are in
   `source\components\W11\` and also build for RAD Studio's IDE, 32-bit and 64-bit.
 
-Setup's Components page lists the two experts and the Windows 11 components, each on by default.
+Setup's Components page lists the two experts, the Windows 11 components and the Material controls of Android forms, each on by default.
 
 ### What 1.5 adds
 
@@ -356,9 +359,9 @@ Setup installs the first five, the notices and the license into Delphi 6's `Bin`
   installed Delphi 6 and takes it back.
 - `demos\` - the demos: `modern` (ModernDemo), a tour of the modernized RTL/VCL - per-monitor DPI, Unicode,
   the current dialogs and look, the Windows API -, `ota`, which exercises the Open Tools API in D6 Studio and in
-  Delphi 6's IDE, and `android`, a project group of nine Android programs, one feature of the Android runtime each -
+  Delphi 6's IDE, and `android`, a project group of fifteen Android programs and an Android library, one feature of the Android runtime each -
   the controls, the common controls, canvas, touch and keys, threads, forms and dialogs, a form that scrolls between
-  its bars, more controls (buttons, trees, grids, pickers), sockets, the device's sensors, location and camera - in
+  its bars, more controls (buttons, trees, grids, pickers), sockets and the web, the device's sensors, location and camera, a database, actions, notes, media, a web browser, the Material controls - in
   Material 3's look. Each has its README.
 - `source\components\W11\` - Windows 11 components for Delphi 6: VCL controls drawn as WinUI 3 draws them,
   with the window's Mica backdrop and title bar and light and dark themes that follow Windows, in a

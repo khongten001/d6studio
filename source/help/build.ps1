@@ -533,7 +533,20 @@ if (-not $NoMap) {
   if ($new -ne $old) { [IO.File]::WriteAllText($mapFile, $new, $cp); "source\ide\SdHelpMap.inc written ($($f1.Count) keys)" }
 }
 
-"$($topics.Count) topics, $($ctx.Count) with F1 keys, $($f1.Count) F1 keys"
+# the guide to Android programs, source\ANDROID.md: the topics of the contents' book "Android programs", in its order, as
+# one Markdown file (markdown.ps1). Setup installs it into Delphi 6's Bin and the AI Assistant reads it: edit the topics,
+# never the file
+if ($errors.Count -eq 0 -and $Check.Count -eq 0) {
+  $guide = New-Object System.Collections.ArrayList
+  $inBook = $false
+  foreach ($l in $contents) {
+    if ($l -match '^1\s+(.+)$') { $inBook = $Matches[1].Trim() -eq 'Android programs'; continue }
+    if ($inBook -and $l -match '^\d+\s+[^=]+=\s*([A-Za-z][A-Za-z0-9_.]*)\s*$') { [void]$guide.Add($Matches[1]) }
+  }
+  if ($guide.Count -eq 0) { throw 'contents.txt has no book "Android programs"' }
+  & (Join-Path $src 'markdown.ps1') -Topics $guide.ToArray() -Title 'Android programs with D6 Studio' -Out (Join-Path $root 'source\ANDROID.md') | Out-Null
+  "source\ANDROID.md written ($($guide.Count) topics)"
+}"$($topics.Count) topics, $($ctx.Count) with F1 keys, $($f1.Count) F1 keys"
 if ($NoCompile) { return }
 
 # the compiler: Microsoft Help Workshop's HCRTF.EXE in the installed Delphi 7's Help\Tools
