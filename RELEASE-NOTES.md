@@ -13,7 +13,7 @@ installing in [README.md](source/README.md).
 
 ## [2.2.2.0]
 
-> **Delphi 7's Android runtime, further.** Android programs keep their data in SQLite through ADO's components and the
+> **The Android runtime, further.** Android programs keep their data in SQLite through ADO's components and the
 > data-aware controls, fetch and post over http:// and https:// with Indy, read and write XML, use interfaces, actions,
 > frames, tool bars, tab and header controls, rich and masked edits, the common dialogs, a media player and a web
 > browser; they speak, work in the background, talk over Bluetooth and read NFC tags, and take a place in Android's

@@ -20,6 +20,8 @@ param(
   # the folder tools\port\Build-RemoteDebugger.ps1 builds into
   [string]$RemoteDebuggerDir = 'C:\build\d6agent-180',
   [string]$W11DcuDir = 'C:\build\w11-163',
+  # the Material controls' packages and units (MaterialControls.dpk compiled: the .bpl, .dcp and units\
+  [string]$MaterialDir = 'C:\build\material',
   [switch]$Compile,
   [string]$Iscc = ''
 )
@@ -49,10 +51,11 @@ $bpl = Join-Path $payload 'Projects\Bpl'
 $w11 = Join-Path $payload 'Components\W11'
 $demos = Join-Path $payload 'Demos'
 $androidsrc = Join-Path $payload 'Source\Android'
+$androidunits = Join-Path $payload 'Components\Android'
 $patch = Join-Path $payload 'patch'
 $winhelp = Join-Path $payload 'winhelp'
 $help = Join-Path $payload 'Help'
-foreach ($d in $bin, $bpl, $w11, $demos, $androidsrc, $patch, $winhelp, $help) { New-Item -ItemType Directory $d -Force | Out-Null }
+foreach ($d in $bin, $bpl, $w11, $demos, $androidsrc, $androidunits, $patch, $winhelp, $help) { New-Item -ItemType Directory $d -Force | Out-Null }
 
 # the IDE
 Need (Join-Path $IdeDir 'D6Studio.exe') 'D6Studio.exe' | Out-Null
@@ -109,9 +112,19 @@ $dcus = @(Get-ChildItem -LiteralPath $W11DcuDir -Filter '*.dcu' -File |
 if ($dcus.Count -lt 40) { throw "not a Windows 11 units folder (few .dcu): $W11DcuDir" }
 foreach ($d in $dcus) { CopyTo $d.FullName $w11 }
 
+# the Material controls: their packages, their palette page and the units a Windows program uses
+foreach ($n in 'MaterialControls60.bpl', 'MaterialControls.dcp', 'dclMaterialControls60.bpl', 'dclMaterialControls.dcp') {
+  $f = Need (Join-Path $MaterialDir $n) $n
+  CopyTo $f.FullName $bpl
+}
+foreach ($n in 'MaterialRoles.dcu', 'MaterialCtrls.dcu') {
+  $f = Need (Join-Path (Join-Path $MaterialDir 'units') $n) $n
+  CopyTo $f.FullName $androidunits
+}
+
 # the demos, sources only
 function Copy-Demo([string]$From, [string]$Name) {
-  $to = Join-Path $demos $Name
+  $to = Join-Path (Join-Path $demos 'D6Studio') $Name
   New-Item -ItemType Directory $to -Force | Out-Null
   Get-ChildItem -LiteralPath $From -File | Where-Object {
     $_.Extension -notin '.dcu', '.exe', '.dll', '.bpl', '.map', '.dcp', '.identcache', '.local'
@@ -119,9 +132,9 @@ function Copy-Demo([string]$From, [string]$Name) {
 }
 Copy-Demo (Join-Path $repo 'demos\modern') 'ModernDemo'
 Copy-Demo (Join-Path $repo 'demos\ota') 'OtaDemo'
-# the Android demos: AndroidDemos.bpg and the nine programs in a folder each
+# the Android demos: AndroidDemos.bpg and the programs and the library in a folder each, in Demos\D6Studio\AndroidDemo
 $androidDemoSrc = Join-Path $repo 'demos\android'
-$androidDemos = Join-Path $demos 'AndroidDemos'
+$androidDemos = Join-Path (Join-Path $demos 'D6Studio') 'AndroidDemo'
 New-Item -ItemType Directory $androidDemos -Force | Out-Null
 Get-ChildItem -LiteralPath $androidDemoSrc -Recurse -File | Where-Object {
   $_.Extension -notin '.dcu', '.exe', '.dll', '.bpl', '.map', '.dcp', '.identcache', '.local', '.apk', '.dex'
@@ -190,12 +203,16 @@ foreach ($f in 'W11Components60.bpl', 'W11Components.dcp', 'dclW11Components60.b
   Add-One $f 'Projects\Bpl' '{app}\Projects\Bpl' 'w11' 'Projects\Bpl\'
 }
 Add-Tree 'Components\W11' '{app}\Components\W11' 'w11' 'Components\W11\'
+foreach ($f in 'MaterialControls60.bpl', 'MaterialControls.dcp', 'dclMaterialControls60.bpl', 'dclMaterialControls.dcp') {
+  Add-One $f 'Projects\Bpl' '{app}\Projects\Bpl' 'material' 'Projects\Bpl\'
+}
+Add-Tree 'Components\Android' '{app}\Components\Android' 'material' 'Components\Android\'
 
 # the demos
-Add-Tree 'Demos\ModernDemo' '{app}\Demos\ModernDemo' '' 'Demos\ModernDemo\'
-Add-Tree 'Demos\OtaDemo' '{app}\Demos\OtaDemo' '' 'Demos\OtaDemo\'
-Add-Tree 'Demos\AndroidDemos' '{app}\Demos\AndroidDemos' '' 'Demos\AndroidDemos\'
-Add-Tree 'Demos\W11Demo' '{app}\Demos\W11Demo' 'w11' 'Demos\W11Demo\'
+Add-Tree 'Demos\D6Studio\ModernDemo' '{app}\Demos\D6Studio\ModernDemo' '' 'Demos\D6Studio\ModernDemo\'
+Add-Tree 'Demos\D6Studio\OtaDemo' '{app}\Demos\D6Studio\OtaDemo' '' 'Demos\D6Studio\OtaDemo\'
+Add-Tree 'Demos\D6Studio\AndroidDemo' '{app}\Demos\D6Studio\AndroidDemo' '' 'Demos\D6Studio\AndroidDemo\'
+Add-Tree 'Demos\D6Studio\W11Demo' '{app}\Demos\D6Studio\W11Demo' 'w11' 'Demos\D6Studio\W11Demo\'
 
 # the Android runtime's units: Delphi 6's Source\Android, where the compiler finds them
 Add-Tree 'Source\Android' '{app}\Source\Android' '' 'Source\Android\'

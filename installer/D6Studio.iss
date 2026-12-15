@@ -16,16 +16,16 @@
 
 [Setup]
 AppName=D6 Studio
-AppVerName=D6 Studio 2.1.0.0
+AppVerName=D6 Studio 2.2.2.0
 AppId={{A6299721-8ECC-4022-BA1A-92E417AFEE55}
-AppVersion=2.1.0.0
+AppVersion=2.2.2.0
 AppPublisher=iznoguuud
 AppPublisherURL=https://github.com/tony2u/d6studio
 AppSupportURL=https://github.com/tony2u/d6studio
 AppUpdatesURL=https://github.com/tony2u/d6studio/releases/latest
 DefaultDirName={code:DelphiDir}
 DefaultGroupName=D6 Studio
-OutputBaseFilename=D6Studio-2.1.0.0-setup
+OutputBaseFilename=D6Studio-2.2.2.0-setup
 OutputDir=..\dist
 UninstallDisplayIcon={app}\Bin\D6Studio.exe
 UninstallDisplayName=D6 Studio
@@ -61,6 +61,12 @@ Source: "payload\inuse.ps1"; DestDir: "{app}\D6Studio"; Flags: dontcopy
 Source: "payload\winhelp.ps1"; DestDir: "{tmp}"; Flags: dontcopy
 ; the files Make-Installer.ps1 lists: Bin, the experts and the components in Projects\Bpl, the
 ; Windows 11 units and the demos, each with its backup before it is replaced
+; Roboto, Android's typeface: a Material control whose font is a raster font draws its text in it on Windows
+Source: "fonts\Roboto-Regular.ttf"; DestDir: "{commonfonts}"; FontInstall: "Roboto"; Flags: onlyifdoesntexist uninsneveruninstall
+Source: "fonts\Roboto-Medium.ttf"; DestDir: "{commonfonts}"; FontInstall: "Roboto"; Flags: onlyifdoesntexist uninsneveruninstall
+Source: "fonts\Roboto-Bold.ttf"; DestDir: "{commonfonts}"; FontInstall: "Roboto"; Flags: onlyifdoesntexist uninsneveruninstall
+Source: "fonts\Roboto-Italic.ttf"; DestDir: "{commonfonts}"; FontInstall: "Roboto"; Flags: onlyifdoesntexist uninsneveruninstall
+Source: "fonts\Roboto-BoldItalic.ttf"; DestDir: "{commonfonts}"; FontInstall: "Roboto"; Flags: onlyifdoesntexist uninsneveruninstall
 #include "payload-files.iss"
 ; D6 Studio's settings, as they are left: an update keeps the ones of the installation
 Source: "payload\Bin\D6Studio.ini"; DestDir: "{app}\Bin"; Flags: onlyifdoesntexist
@@ -78,6 +84,8 @@ Root: HKCU; Subkey: "Software\Borland\Delphi\6.0\Known Packages"; ValueType: str
 Root: HKCU; Subkey: "Software\Borland\Delphi\6.0\Known Packages"; ValueType: string; ValueName: "{app}\Projects\Bpl\GitExpert.bpl"; ValueData: "Git"; Tasks: gitexpert; Flags: uninsdeletevalue
 Root: HKCU; Subkey: "Software\Borland\Delphi\6.0\Known Packages"; ValueType: string; ValueName: "{app}\Projects\Bpl\W11Components60.bpl"; ValueData: "Windows 11 Components"; Tasks: w11; Flags: uninsdeletevalue
 Root: HKCU; Subkey: "Software\Borland\Delphi\6.0\Known Packages"; ValueType: string; ValueName: "{app}\Projects\Bpl\dclW11Components60.bpl"; ValueData: "Windows 11 Components (design)"; Tasks: w11; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Borland\Delphi\6.0\Known Packages"; ValueType: string; ValueName: "{app}\Projects\Bpl\MaterialControls60.bpl"; ValueData: "Material Controls"; Tasks: material; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Borland\Delphi\6.0\Known Packages"; ValueType: string; ValueName: "{app}\Projects\Bpl\dclMaterialControls60.bpl"; ValueData: "Material Controls (design)"; Tasks: material; Flags: uninsdeletevalue
 
 ; the file associations, each off by default
 Root: HKA; Subkey: "Software\Classes\.dpr"; ValueType: String; ValueData: "D6Studio.dpr"; Tasks: assoc\dpr; Flags: uninsdeletevalue uninsdeletekeyifempty
@@ -142,6 +150,7 @@ Name: "assoc\tlb"; Description: "Type libraries (.tlb)"; GroupDescription: "File
 Name: "aiharness"; Description: "&AI assistant, an expert of the IDE (View > AI Assistant)"; GroupDescription: "Components:"
 Name: "gitexpert"; Description: "&Git, an expert of the IDE (View > Git, View > Git History)"; GroupDescription: "Components:"
 Name: "w11"; Description: "&Windows 11 components: four palette pages of controls in the style of Windows 11, their units on the library path, the W11Demo gallery"; GroupDescription: "Components:"
+Name: "material"; Description: "&Material controls of Android forms: the palette page Material Controls, their units on the library path, their text in Roboto"; GroupDescription: "Components:"
 
 [Icons]
 Name: "{group}\D6 Studio"; Filename: "{app}\Bin\D6Studio.exe"; WorkingDir: "{app}\Bin"; Tasks: startmenu
@@ -157,6 +166,13 @@ Name: "{autodesktop}\D6 Studio"; Filename: "{app}\Bin\D6Studio.exe"; Tasks: desk
 
 [Run]
 Filename: "{app}\Bin\D6Studio.exe"; Description: "{cm:LaunchProgram,D6 Studio}"; Flags: postinstall skipifsilent nowait
+
+[InstallDelete]
+; an earlier version put the demos straight in Demos: 2.2.2.0 has them under Demos\D6Studio, a folder each
+Type: filesandordirs; Name: "{app}\Demos\AndroidDemos"
+Type: filesandordirs; Name: "{app}\Demos\ModernDemo"
+Type: filesandordirs; Name: "{app}\Demos\OtaDemo"
+Type: filesandordirs; Name: "{app}\Demos\W11Demo"
 
 [UninstallDelete]
 Type: files; Name: "{app}\Bin\dcc32u8.exe"
@@ -603,6 +619,18 @@ begin
   RegDeleteValue(HKCU, DelphiKey + '\' + KnownPackagesKey, BplPath + '\dclW11Components.bpl');
 end;
 
+{ the Material controls: their packages, their palette page and their units }
+procedure RemoveMaterial;
+begin
+  DeleteFile(BplPath + '\MaterialControls60.bpl');
+  DeleteFile(BplPath + '\MaterialControls.dcp');
+  DeleteFile(BplPath + '\dclMaterialControls60.bpl');
+  DeleteFile(BplPath + '\dclMaterialControls.dcp');
+  RegDeleteValue(HKCU, DelphiKey + '\' + KnownPackagesKey, BplPath + '\MaterialControls60.bpl');
+  RegDeleteValue(HKCU, DelphiKey + '\' + KnownPackagesKey, BplPath + '\dclMaterialControls60.bpl');
+  DelTree(DelphiPath + '\Components\Android', True, True, True);
+end;
+
 procedure RemoveLeftOut;
 begin
   if not IsUpdate then Exit;
@@ -612,6 +640,8 @@ begin
     RemoveExpert('GitExpert.bpl', BplPath + '\GitExpert.bpl');
   if not WizardIsTaskSelected('w11') then
     RemoveW11;
+  if not WizardIsTaskSelected('material') then
+    RemoveMaterial;
 end;
 
 { ---- the UTF-8 compiler: dcc32.exe under another name, with the manifest beside it ---- }
@@ -632,11 +662,10 @@ end;
 
 { ---- the library path: Delphi 6's Library\Search Path gets Components\W11 ---- }
 
-procedure AddLibraryPath;
+procedure AddOnePath(const Entry: String);
 var
-  S, Entry: String;
+  S: String;
 begin
-  Entry := DelphiPath + '\Components\W11';
   if not RegQueryStringValue(HKCU, DelphiKey + '\' + LibraryKey, 'Search Path', S) then
     S := '';
   if Pos(';' + Entry + ';', ';' + S + ';') = 0 then
@@ -644,6 +673,14 @@ begin
     if (S <> '') and (S[Length(S)] <> ';') then S := S + ';';
     RegWriteStringValue(HKCU, DelphiKey + '\' + LibraryKey, 'Search Path', S + Entry);
   end;
+end;
+
+procedure AddLibraryPath;
+begin
+  if WizardIsTaskSelected('w11') then
+    AddOnePath(DelphiPath + '\Components\W11');
+  if WizardIsTaskSelected('material') then
+    AddOnePath(DelphiPath + '\Components\Android');
 end;
 
 function RemovePathEntry(const List, Entry: String): String;
@@ -675,8 +712,11 @@ var
   S: String;
 begin
   if RegQueryStringValue(HKCU, DelphiKey + '\' + LibraryKey, 'Search Path', S) then
-    RegWriteStringValue(HKCU, DelphiKey + '\' + LibraryKey, 'Search Path',
-      RemovePathEntry(S, DelphiPath + '\Components\W11'));
+  begin
+    S := RemovePathEntry(S, DelphiPath + '\Components\W11');
+    S := RemovePathEntry(S, DelphiPath + '\Components\Android');
+    RegWriteStringValue(HKCU, DelphiKey + '\' + LibraryKey, 'Search Path', S);
+  end;
 end;
 
 { ---- the WinHelp viewer (Microsoft's, from KB917607), where Windows' stub is ---- }
@@ -873,7 +913,7 @@ begin
     CreateUtf8Compiler;
     if not SkipWinHelp then
       InstallWinHelp;
-    if WizardIsTaskSelected('w11') then
+    if WizardIsTaskSelected('w11') or WizardIsTaskSelected('material') then
       AddLibraryPath
     else if IsUpdate then
       RemoveLibraryPath;

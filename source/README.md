@@ -91,8 +91,8 @@ Setup changes Delphi 6's own folder:
   floating action button, progress circle, list, badges, bottom navigation, tab bar, app bar, snackbar, navigation drawer,
   bottom sheet, and date and time pickers, units of the Android runtime -
   on the palette page Material Controls, so that the Form Designer draws them as the device does: the packages Material
-  Controls for D6 Studio, `MaterialControls70.bpl` with its `.dcp` and `dclMaterialControls70.bpl`, into `Projects\Bpl`, added to Delphi 6's installed packages, their
-  units into `Components\Material`, which Setup adds to Delphi 6's library path - Windows programs can use them too.
+  Controls for D6 Studio, `MaterialControls60.bpl` with its `.dcp` and `dclMaterialControls60.bpl`, into `Projects\Bpl`, added to Delphi 6's installed packages, their
+  units into `Components\Android`, which Setup adds to Delphi 6's library path - Windows programs can use them too.
   Uninstalling takes them out again.
   Setup's **Components** page lists the two experts, the Windows 11 components and the Material controls, each on by
   default: leave out what you do not want. One left out of an update is taken out of the
