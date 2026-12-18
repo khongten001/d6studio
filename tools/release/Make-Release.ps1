@@ -12,7 +12,7 @@
   Usage:  .\Make-Release.ps1 [-Version 1.6.6.1] [-SkipSetup]
 #>
 param(
-  [string]$Version = '2.2.2.6',
+  [string]$Version = '2.2.3.1',
   [switch]$SkipSetup
 )
 $ErrorActionPreference = 'Stop'
