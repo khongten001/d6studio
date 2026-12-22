@@ -7,9 +7,12 @@ memory of the Delphi 6 IDE, with the look of the running Windows. Its setup also
 installed Delphi 6's RTL and VCL in place: native Unicode, per-monitor DPI awareness and the
 current Windows API.
 
-![D6 Studio: code completion between folded routines, with the Code Explorer, the Object Inspector, the Project Manager and the Components view](screenshots/02-code-editor.png)
-
+<div align="center">
 <table>
+<tr>
+<td align="center" colspan="2"><a href="screenshots/00-default-layout.png"><img src="screenshots/00-default-layout.png" width="420" alt="D6 Studio in its default layout designing a small form with an image collection and a virtual image list: its components in the Object TreeView, the form's properties in the Object Inspector, the palette bar above the form"></a><br><sub>Default layout</sub></td>
+<td align="center" colspan="2"><a href="screenshots/02-code-editor.png"><img src="screenshots/02-code-editor.png" width="420" alt="D6 Studio: code completion between folded routines, with the Code Explorer, the Object Inspector, the Project Manager and the Components view"></a><br><sub>Code editor</sub></td>
+</tr>
 <tr>
 <td align="center"><a href="screenshots/01-form-designer.png"><img src="screenshots/01-form-designer.png" width="200" alt="The form designer at 1:1 with the form positioner open, its snap lines on the monitor the form opens on"></a><br><sub>Form designer</sub></td>
 <td align="center"><a href="screenshots/03-refactorings.png"><img src="screenshots/03-refactorings.png" width="200" alt="A Rename refactoring previewed in the Refactorings view, with its diff, before it is applied"></a><br><sub>Refactorings</sub></td>
@@ -134,7 +137,8 @@ Uninstalling takes the packages and library paths out again.
 - **The modernized RTL/VCL**: programs built with it can run with UTF-8 as their code page, scale
   per monitor (per-monitor DPI awareness V2), use the current file and folder dialogs, task
   dialogs, Windows' own menus with icons, tooltips in Windows' style and its current look, show PNG images with their transparency
-  (in form files as RAD Studio keeps them), and call the Windows API up to Windows 11. Its string and
+  (in form files as RAD Studio keeps them), have image lists drawn for every scale (`TImageCollection` and `TVirtualImageList`,
+  RAD Studio's names and form data), and call the Windows API up to Windows 11. Its string and
   memory routines are the Fastcode project's, as in later Delphi versions, its message dispatch
   is faster, and long-known Delphi 6 bugs are fixed. It stays binary
   compatible with Delphi 6: existing DCUs, packages and Borland's design packages still link and

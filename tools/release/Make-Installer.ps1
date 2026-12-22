@@ -103,7 +103,8 @@ foreach ($n in 'D6Studio.hlp', 'D6Studio.cnt') {
 # the experts
 foreach ($e in 'source\experts\aiharness\AiHarness.bpl', 'source\experts\git\GitExpert.bpl',
                'components\W11\W11Components60.bpl', 'components\W11\W11Components.dcp',
-               'components\W11\dclW11Components60.bpl') {
+               'components\W11\dclW11Components60.bpl',
+               'components\ImageCollection\dclImageCollection60.bpl') {
   $f = Need (Join-Path $repo $e) (Split-Path $e -Leaf)
   CopyTo $f.FullName $bpl
 }
@@ -205,6 +206,7 @@ foreach ($f in 'GitExpert.bpl') { Add-One $f 'Projects\Bpl' '{app}\Projects\Bpl'
 foreach ($f in 'W11Components60.bpl', 'W11Components.dcp', 'dclW11Components60.bpl') {
   Add-One $f 'Projects\Bpl' '{app}\Projects\Bpl' 'w11' 'Projects\Bpl\'
 }
+Add-One 'dclImageCollection60.bpl' 'Projects\Bpl' '{app}\Projects\Bpl' '' 'Projects\Bpl\'
 Add-Tree 'Components\W11' '{app}\Components\W11' 'w11' 'Components\W11\'
 foreach ($f in 'MaterialControls60.bpl', 'MaterialControls.dcp', 'dclMaterialControls60.bpl', 'dclMaterialControls.dcp') {
   Add-One $f 'Projects\Bpl' '{app}\Projects\Bpl' 'material' 'Projects\Bpl\'

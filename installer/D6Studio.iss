@@ -16,16 +16,16 @@
 
 [Setup]
 AppName=D6 Studio
-AppVerName=D6 Studio 2.2.5.0
+AppVerName=D6 Studio 2.2.6.0
 AppId={{A6299721-8ECC-4022-BA1A-92E417AFEE55}
-AppVersion=2.2.5.0
+AppVersion=2.2.6.0
 AppPublisher=iznoguuud
 AppPublisherURL=https://github.com/tony2u/d6studio
 AppSupportURL=https://github.com/tony2u/d6studio
 AppUpdatesURL=https://github.com/tony2u/d6studio/releases/latest
 DefaultDirName={code:DelphiDir}
 DefaultGroupName=D6 Studio
-OutputBaseFilename=D6Studio-2.2.5.0-setup
+OutputBaseFilename=D6Studio-2.2.6.0-setup
 OutputDir=..\dist
 UninstallDisplayIcon={app}\Bin\D6Studio.exe
 UninstallDisplayName=D6 Studio
@@ -86,6 +86,7 @@ Root: HKCU; Subkey: "Software\Borland\Delphi\6.0\Known Packages"; ValueType: str
 Root: HKCU; Subkey: "Software\Borland\Delphi\6.0\Known Packages"; ValueType: string; ValueName: "{app}\Projects\Bpl\dclW11Components60.bpl"; ValueData: "Windows 11 Components (design)"; Tasks: w11; Flags: uninsdeletevalue
 Root: HKCU; Subkey: "Software\Borland\Delphi\6.0\Known Packages"; ValueType: string; ValueName: "{app}\Projects\Bpl\MaterialControls60.bpl"; ValueData: "Material Controls"; Tasks: material; Flags: uninsdeletevalue
 Root: HKCU; Subkey: "Software\Borland\Delphi\6.0\Known Packages"; ValueType: string; ValueName: "{app}\Projects\Bpl\dclMaterialControls60.bpl"; ValueData: "Material Controls (design)"; Tasks: material; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Borland\Delphi\6.0\Known Packages"; ValueType: string; ValueName: "{app}\Projects\Bpl\dclImageCollection60.bpl"; ValueData: "Image Collection Components (design)"; Flags: uninsdeletevalue
 
 ; the file associations, each off by default
 Root: HKA; Subkey: "Software\Classes\.dpr"; ValueType: String; ValueData: "D6Studio.dpr"; Tasks: assoc\dpr; Flags: uninsdeletevalue uninsdeletekeyifempty

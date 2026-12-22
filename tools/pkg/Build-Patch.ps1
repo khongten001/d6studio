@@ -41,6 +41,8 @@
 
 param(
   [string]$D6Root = 'C:\Program Files (x86)\Borland\Delphi6',
+  # the 32-bit system folder holding the original runtime packages; empty = Windows' own
+  [string]$SystemFolder = '',
   [string]$SourceRoot,
   [string]$CompiledDir = 'C:\build\d6all-04',
   [string]$ExtraDir = 'C:\build\extra-rel',
@@ -62,7 +64,7 @@ if (-not $SourceRoot) { $SourceRoot = Join-Path $repoRoot 'work\src\Source' }
 if (-not $OutDir) { $OutDir = Join-Path $repoRoot 'patch\Update2' }
 if (-not $ResourceDir) { $ResourceDir = Join-Path $repoRoot 'work\res\Lib' }
 
-$systemX86 = [Environment]::GetFolderPath('SystemX86')
+$systemX86 = if ($SystemFolder) { $SystemFolder } else { [Environment]::GetFolderPath('SystemX86') }
 $d6Bin = Join-Path $D6Root 'Bin'
 $d6Lib = Join-Path $D6Root 'Lib'
 $d6Source = Join-Path $D6Root 'Source'
